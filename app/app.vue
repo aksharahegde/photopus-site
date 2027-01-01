@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import logo from '~/assets/logo.svg?raw'
+
 const gh = 'https://github.com/aksharahegde/photopus'
 const download = `${gh}/releases/latest`
 const title = 'Photopus: the Snapseed alternative for the Mac'
@@ -48,7 +50,7 @@ const features = [
   <div class="page">
     <header>
       <div class="brand">
-        <img class="brand-icon" src="/favicon.svg" alt="" width="96" height="96">
+        <span class="brand-icon" v-html="logo" />
         <h1 class="wordmark">Photopus</h1>
       </div>
       <picture class="hero-img">
@@ -126,7 +128,8 @@ const features = [
 <style>
 :root{--ink:#000;--grey:#888;--small-grey:#666;--link:#00c;--visited:#551a8b;--rule:#999;--paper:#fff;--serif:"EB Garamond",Garamond,serif;--sans:Verdana,Geneva,sans-serif}
 *{box-sizing:border-box}
-html{background:var(--paper);-webkit-text-size-adjust:100%}
+html{background:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+[id]{scroll-margin-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:11px/1.5 var(--sans)}
 .page{max-width:640px;margin:0 auto;padding:24px 16px 40px}
 a{color:var(--link)}
@@ -139,7 +142,8 @@ p{margin:0}
 
 /* hero */
 .brand{display:flex;align-items:center;gap:clamp(10px,2.5vw,18px)}
-.brand-icon{width:clamp(44px,12vw,96px)}
+.brand-icon{width:clamp(44px,12vw,96px);flex:none}
+.brand-icon svg{display:block;width:100%;height:auto;overflow:visible}
 .wordmark{font:400 clamp(60px,16vw,112px)/.85 var(--serif);letter-spacing:-.045em;margin:0}
 .hero-img{width:78%;margin:10px -12px 0 auto}
 .hero-cap{font-family:var(--serif);letter-spacing:-.03em;font-size:clamp(26px,5.4vw,34px);line-height:1.02;margin-top:-4px}
@@ -192,6 +196,26 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-top:8px;color:va
 
 /* the display face; listed by name so @nuxt/fonts self-hosts it */
 .wordmark,.hero-cap,.tile p,.nav .store,.section-head,.feat h3,.privacy{font-family:"EB Garamond",Garamond,serif}
+
+/* motion: CSS only, no JS */
+@media (prefers-reduced-motion:no-preference){
+  /* logo: tile pops in, body rises, iris spins open, then the name wipes in */
+  .logo-bg,.logo-body,.logo-iris{transform-box:fill-box;transform-origin:center}
+  .logo-bg{animation:logo-pop .5s cubic-bezier(.34,1.56,.64,1) both}
+  .logo-body{animation:logo-rise .5s .2s cubic-bezier(.2,.8,.2,1) both}
+  .logo-iris{animation:logo-iris .8s .45s cubic-bezier(.2,.8,.2,1) both}
+  .wordmark{animation:wipe .9s .35s cubic-bezier(.65,0,.35,1) both}
+  @keyframes logo-pop{from{opacity:0;transform:scale(.4)}}
+  @keyframes logo-rise{from{opacity:0;transform:translateY(12%)}}
+  @keyframes logo-iris{from{opacity:0;transform:rotate(-240deg) scale(.2)}}
+  @keyframes wipe{from{clip-path:inset(-40% 100% -40% -5%)}to{clip-path:inset(-40% -5% -40% -5%)}}
+
+  /* grey phrases fade in as they scroll into view (scroll-driven animations; static where unsupported) */
+  @supports (animation-timeline:view()){
+    .g{animation:fade-in linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    @keyframes fade-in{from{opacity:0;filter:blur(3px)}}
+  }
+}
 
 /* phones */
 @media (max-width:560px){
