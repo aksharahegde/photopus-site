@@ -5,7 +5,7 @@ import sharp from 'sharp'
 
 const jobs = [
   // [source, output name, widths, crop to this aspect (w/h) or keep]
-  ['hero.png', 'hero', [480, 960, 1392]],
+  ['hero.png', 'hero', [480, 720, 960, 1392]],
   ['tile-auto.jpg', 'tile-auto', [280], 4 / 3],
   ['tile-local.jpg', 'tile-local', [280], 4 / 3],
   ['tile-blur.jpg', 'tile-blur', [280], 4 / 3],

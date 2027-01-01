@@ -19,7 +19,7 @@ useSeoMeta({
 })
 
 // Images are built by scripts/images.mjs as /img/<name>-<width>.(avif|webp).
-const heroSet = (ext: string) => [480, 960, 1392].map((w) => `/img/hero-${w}.${ext} ${w}w`).join(', ')
+const heroSet = (ext: string) => [480, 720, 960, 1392].map((w) => `/img/hero-${w}.${ext} ${w}w`).join(', ')
 const heroSizes = '(max-width: 560px) calc(100vw - 32px), 475px'
 useHead({
   link: [{ rel: 'preload', as: 'image', type: 'image/avif', imagesrcset: heroSet('avif'), imagesizes: heroSizes, fetchpriority: 'high' }],
@@ -155,6 +155,7 @@ p{margin:0}
 .tile{padding:12px 10px 4px;text-align:center;border-left:1px solid #ccc}
 .tile:first-child{border-left:0}
 .tile img{margin:0 auto 10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.tile .g{color:#767676} /* 18px is below the large-text size, so it needs 4.5:1 */
 .tile p{font-family:var(--serif);letter-spacing:-.03em;font-size:18px;line-height:1.05}
 
 /* nav */
