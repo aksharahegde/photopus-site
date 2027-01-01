@@ -4,16 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "check": "nuxt generate && node scripts/check.mjs",
+    "generate": "node scripts/images.mjs && nuxt generate",
+    "check": "npm run generate && node scripts/check.mjs",
     "deploy": "npm run check && wrangler deploy"
   },
   "dependencies": {
     "@nuxt/fonts": "1.2.2",
-    "@nuxt/image": "2.2.1",
     "nuxt": "4.7.1"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "wrangler": "4.176.0"
   }
 }

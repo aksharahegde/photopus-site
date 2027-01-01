@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
-  modules: ['@nuxt/fonts', '@nuxt/image'],
+  modules: ['@nuxt/fonts'],
   devtools: { enabled: false },
 
   // The page has nothing interactive: ship HTML + inlined CSS, no Vue runtime.
@@ -23,9 +23,4 @@ export default defineNuxtConfig({
     families: [{ name: 'EB Garamond', provider: 'google', weights: [400], styles: ['normal'], subsets: ['latin'], preload: true }],
   },
 
-  image: {
-    format: ['avif', 'webp'],
-    quality: 70,
-    screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280 },
-  },
 })

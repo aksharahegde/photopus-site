@@ -18,10 +18,17 @@ useSeoMeta({
   themeColor: '#ffffff',
 })
 
+// Images are built by scripts/images.mjs as /img/<name>-<width>.(avif|webp).
+const heroSet = (ext: string) => [480, 960, 1392].map((w) => `/img/hero-${w}.${ext} ${w}w`).join(', ')
+const heroSizes = '(max-width: 560px) calc(100vw - 32px), 475px'
+useHead({
+  link: [{ rel: 'preload', as: 'image', type: 'image/avif', imagesrcset: heroSet('avif'), imagesizes: heroSizes, fetchpriority: 'high' }],
+})
+
 const tiles = [
-  { src: '/img/tile-auto.jpg', alt: "Auto's edits listed in the inspector", grey: 'Auto.', black: 'One click, done.' },
-  { src: '/img/tile-local.jpg', alt: "A fox's face brightened on its own", grey: 'Local edits.', black: 'Just the face.' },
-  { src: '/img/tile-blur.jpg', alt: 'The background blurred behind the fox', grey: 'Lens Blur.', black: 'Background gone.' },
+  { name: 'tile-auto', alt: "Auto's edits listed in the inspector", grey: 'Auto.', black: 'One click, done.' },
+  { name: 'tile-local', alt: "A fox's face brightened on its own", grey: 'Local edits.', black: 'Just the face.' },
+  { name: 'tile-blur', alt: 'The background blurred behind the fox', grey: 'Lens Blur.', black: 'Background gone.' },
 ]
 
 const nav = [
@@ -30,10 +37,10 @@ const nav = [
 ]
 
 const features = [
-  { src: '/img/feat-light.jpg', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the part you picked.' },
-  { src: '/img/feat-colour.jpg', w: 290, h: 190, alt: 'The Colour sliders in the inspector', grey: 'Colour.', black: 'Warm it, cool it, wheel it.', text: 'Temperature, tint, saturation and vibrance, plus colour wheels for shadows, midtones and highlights.' },
-  { src: '/img/feat-effects.png', w: 300, h: 620, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
-  { src: '/img/feat-crop.png', w: 300, h: 480, alt: 'The Crop tab with Straighten and Aspect', grey: 'Crop.', black: 'Level the horizon for you.', text: 'Square to 16:9, or any shape. Auto straightens a tilted horizon and suggests a crop by the rule of thirds.' },
+  { name: 'feat-light', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the part you picked.' },
+  { name: 'feat-colour', w: 290, h: 190, alt: 'The Colour sliders in the inspector', grey: 'Colour.', black: 'Warm it, cool it, wheel it.', text: 'Temperature, tint, saturation and vibrance, plus colour wheels for shadows, midtones and highlights.' },
+  { name: 'feat-effects', w: 300, h: 620, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
+  { name: 'feat-crop', w: 300, h: 480, alt: 'The Crop tab with Straighten and Aspect', grey: 'Crop.', black: 'Level the horizon for you.', text: 'Square to 16:9, or any shape. Auto straightens a tilted horizon and suggests a crop by the rule of thirds.' },
 ]
 </script>
 
@@ -44,16 +51,10 @@ const features = [
         <img class="brand-icon" src="/favicon.svg" alt="" width="96" height="96">
         <h1 class="wordmark">Photopus</h1>
       </div>
-      <NuxtPicture
-        class="hero-img"
-        src="/img/hero.png"
-        alt="The Photopus window editing a photo of a fox"
-        width="1392" height="912"
-        sizes="xs:100vw sm:480px"
-        :img-attrs="{ fetchpriority: 'high' }"
-        loading="eager"
-        preload
-      />
+      <picture class="hero-img">
+        <source type="image/avif" :srcset="heroSet('avif')" :sizes="heroSizes">
+        <img :srcset="heroSet('webp')" :sizes="heroSizes" src="/img/hero-960.webp" alt="The Photopus window editing a photo of a fox" width="1392" height="912" fetchpriority="high">
+      </picture>
       <p class="hero-cap"><span class="g">Photopus.</span><br>The Snapseed alternative for the Mac.</p>
     </header>
 
@@ -62,8 +63,11 @@ const features = [
     <p class="news"><b>New in 1.1:</b> Auto learns from how you change its edits. <a :href="`${gh}/blob/main/CHANGELOG.md`">Read the changelog</a></p>
 
     <ul class="tiles">
-      <li v-for="t in tiles" :key="t.src" class="tile">
-        <NuxtPicture :src="t.src" :alt="t.alt" width="400" height="300" sizes="280px sm:200px" fit="cover" />
+      <li v-for="t in tiles" :key="t.name" class="tile">
+        <picture>
+          <source type="image/avif" :srcset="`/img/${t.name}-280.avif`">
+          <img :src="`/img/${t.name}-280.webp`" :alt="t.alt" width="280" height="210">
+        </picture>
         <p><span class="g">{{ t.grey }}</span> {{ t.black }}</p>
       </li>
     </ul>
@@ -73,7 +77,7 @@ const features = [
       <div class="links">
         <a v-for="[label, href] in nav" :key="label" :href="href">{{ label }}</a>
       </div>
-      <a class="logo" :href="gh" aria-label="Photopus on GitHub"><img src="/img/octopus.svg" alt="" width="40" height="40" loading="lazy"></a>
+      <a class="logo" :href="gh" aria-label="Photopus on GitHub"><img src="/octopus.svg" alt="" width="40" height="40" loading="lazy"></a>
     </nav>
 
     <div class="btns">
@@ -89,8 +93,11 @@ const features = [
 
     <main>
       <h2 id="features" class="section-head"><span class="g">What it does.</span> Everything a photo needs.</h2>
-      <section v-for="(f, i) in features" :key="f.src" class="feat" :class="{ flip: i % 2 }">
-        <NuxtPicture :src="f.src" :alt="f.alt" :width="f.w" :height="f.h" sizes="280px sm:200px" loading="lazy" />
+      <section v-for="(f, i) in features" :key="f.name" class="feat" :class="{ flip: i % 2 }">
+        <picture>
+          <source type="image/avif" :srcset="`/img/${f.name}-${f.w}.avif`">
+          <img :src="`/img/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
+        </picture>
         <div>
           <h3><span class="g">{{ f.grey }}</span> {{ f.black }}</h3>
           <p>{{ f.text }}</p>
