@@ -13,7 +13,7 @@ useSeoMeta({
   ogDescription: description,
   ogType: 'website',
   ogUrl: 'https://photopus.akshara.dev/',
-  ogImage: 'https://photopus.akshara.dev/og.jpg',
+  ogImage: 'https://photopus.akshara.dev/og.jpg?v=2',
   ogImageWidth: 1200,
   ogImageHeight: 630,
   twitterCard: 'summary_large_image',
