@@ -87,21 +87,21 @@ The signature move: a grey phrase, then a black phrase, in the serif.
 Mirrors the reference section for section.
 
 1. **Wordmark.** "Photopus" in the serif, ~110px, top-left. Real text, not an image.
-2. **Hero.** A large Photopus window (the fox from `docs/screenshot.png`), cut out on white and overlapping the wordmark's right side like the iMac does. Two-line caption lower-left:
+2. **Hero.** A large Photopus window (a houseboat photo after Auto, captured from 1.1), cut out on white and overlapping the wordmark's right side like the iMac does. Two-line caption lower-left:
    - grey: *Photopus.*
-   - black: *The Snapseed alternative for the Mac.*
+   - black: *The Snapseed alternative for the Mac. Its Auto learns your taste.*
 3. **Small link**: "► What's new in 1.1" (points to the changelog). No video.
-4. **Dateline**, right-aligned grey: *Version 1.1 · Free · Apple Silicon · macOS 27*. This replaces the timestamp.
-5. **News bar.** The bordered box (a broken banner image in the reference) becomes a single line of text: *New in 1.1: Auto learns from how you change its edits.* Links to the changelog.
-6. **Three tiles** with 1px grey dividers between them, each an image over a two-tone caption:
-   - *Auto.* One click, done.
-   - *Local edits.* Just the face.
-   - *Lens Blur.* Background gone.
-7. **Black nav bar.** Three parts, as in the reference:
+4. **Download CTA**, inside the hero under the caption: a large black **Download for Mac** button, a small Mac OS 9 style **View on GitHub** button, and a grey line, *Free · Version 1.1 · Apple Silicon · macOS 27 or newer*.
+5. **Black nav bar.** Three parts, as in the reference:
    - Left cell, serif in white, two lines: *Download / Photopus* (links to the latest release).
-   - Middle: a 4×2 grid of bold white links separated by 1px white lines: Features · Install Help · Build It · Changelog / Source Code · Privacy · Keys · Support. Each goes to the matching README section on GitHub or an `#anchor` below.
-   - Right cell: the Photopus octopus icon in white (from `AppIcon.icon/Assets/body.svg`), in place of the Apple logo.
-8. **Buttons row.** Where the reference has a search box: two Mac OS 9 style push buttons, **Download DMG** and **View on GitHub**. Light grey fill, 1px dark border, a white top-left edge for the bevel. Below them, small underlined blue links: *Release notes | Requirements  Source  License*.
+   - Middle: a 4×2 grid of bold white links: Auto · Features · Install Help · Build It / Changelog · Source Code · Privacy · Support.
+   - Right cell: the Photopus octopus icon in white, in place of the Apple logo.
+6. **Small links** under the nav bar: *Release Notes | Requirements  Source  License*. The buttons are in the hero (4).
+7. **Auto**, the lead feature: *Auto.* It knows the scene. It learns your taste. A before/after pair, then *Learns your taste* beside the inspector, then *Knows the scene* as eight short notes. Facts come from the 1.1 release notes.
+8. **Three tiles** with 1px grey dividers between them, each an image over a two-tone caption:
+   - *Local edits.* Just the sky.
+   - *Lens Blur.* Background gone.
+   - *Black & White.* Colour, off.
 9. **Below the fold**, in the same style (the reference has none, so this is ours): one section per feature from the README table (Fix the light, Shape the colour, Bring out detail, Black & White, Crop, Vignette, HDR). Each is a screenshot beside a two-tone serif heading and one or two sentences, alternating left and right, an Install section (the three "Open Anyway" steps), and a "Nothing leaves your Mac" privacy line.
 10. **Footer.** Tiny grey: *Copyright © 2027 Akshara Hegde. MIT licensed. Not affiliated with Apple or Google.*
 
@@ -109,16 +109,16 @@ Mirrors the reference section for section.
 
 | Asset | Source | Work |
 |---|---|---|
-| Hero | `photopus/docs/screenshot.png` (1392×912) | Cut out the window on white. Export at 2× as WebP + PNG fallback. |
+| Hero | Screenshot of 1.1 with the houseboat photo (1392×912) | Cut out the window on white. Export at 2× as WebP + PNG fallback. |
 | Tile: Auto | screenshot of the app | Auto applied, its edits listed in the inspector. Cropped to 360×280 @2x |
-| Tile: Local edits | screenshot | A face brushed brighter, with the mask showing |
+| Tile: Local edits | screenshot | The Sky edit, with its mask showing |
 | Tile: Lens Blur | screenshot | A blurred background, focus on the subject |
 | Feature sections (×7) | screenshots, one per section | Crop to the part of the window that shows the feature (the inspector crops in `docs/design/` are a start). ~300px wide @2x, lazy-loaded |
 | Nav logo | `AppIcon.icon/Assets/body.svg` | Recolour white, ~40px |
 | Favicon | same SVG | SVG favicon plus 180px PNG |
 | Social card | hero + wordmark | 1200×630 PNG for `og:image` |
 
-Only screenshots, no video. All captured on the same Mac at the same window size, so they match. Photos: public domain only, credited in the footer, the same as the README fox. No Apple product imagery.
+Only screenshots, no video. All captured on the same Mac at the same window size, so they match. Photos: our own. No Apple product imagery.
 
 ## 6. Modern must-haves (invisible in the look)
 
