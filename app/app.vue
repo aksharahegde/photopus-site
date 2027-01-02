@@ -64,14 +64,14 @@ const nav = [
 const features = [
   { name: 'feat-light', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the subject, sky, water, plants, buildings or ground, with edges that meet exactly.' },
   { name: 'feat-colour', w: 290, h: 190, alt: 'The Colour sliders in the inspector', grey: 'Colour.', black: 'Warm it, cool it, wheel it.', text: 'Temperature, tint, saturation and vibrance, plus colour wheels for shadows, midtones and highlights.' },
-  { grey: 'Presets.', black: '21 looks, shown on your photo.', text: 'Vivid, Dramatic, Teal & Orange, Warm Film, Moody, Noir and more. Rest the pointer on one to see it on your photo first. An Amount slider sets how strong. A preset only moves sliders, so you can change anything after, and save your own.' },
+  { name: 'feat-presets', w: 275, h: 362, alt: 'The Presets grid, each look shown on the houseboat photo, with Teal & Orange picked', grey: 'Presets.', black: '21 looks, shown on your photo.', text: 'Vivid, Dramatic, Teal & Orange, Warm Film, Moody, Noir and more. Rest the pointer on one to see it on your photo first. An Amount slider sets how strong. A preset only moves sliders, so you can change anything after, and save your own.' },
   { name: 'feat-effects', w: 300, h: 453, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
   { name: 'feat-crop', w: 300, h: 480, alt: 'The Crop tab with Straighten and Aspect', grey: 'Crop.', black: 'Level the horizon for you.', text: 'Square to 16:9, or any shape. Auto Crop straightens a tilted horizon and suggests a crop by the rule of thirds.' },
-  { grey: 'Dehaze.', black: 'Bring the far hills back.', text: 'Clears the haze from a distant ridge, a city in smog or a misty shore. Below zero it adds haze by distance: the far hills fade, the near water stays clear.' },
-  { grey: 'Whole shoot.', black: 'Edit one, paste the rest.', text: 'Copy a look, local edits included, and paste it on the next photo. Subject and Sky are found again on each one. Step through a folder with ⌘[ and ⌘].' },
-  { grey: 'Histogram.', black: "See what's clipped.", text: 'It follows your edits. Show Clipping paints pure black in blue and pure white in red, right on the photo.' },
-  { grey: 'Before & After.', black: 'Drag to compare.', text: 'Your original on one side, your edits on the other, with a divider you move.' },
-].map((f, i, all) => ({ ...f, flip: !!f.name && all.slice(0, i).filter((g) => g.name).length % 2 === 1 }))
+  { name: 'feat-dehaze', w: 290, h: 190, alt: 'The Detail sliders in the inspector, with Dehaze at +35', grey: 'Dehaze.', black: 'Bring the far hills back.', text: 'Clears the haze from a distant ridge, a city in smog or a misty shore. Below zero it adds haze by distance: the far hills fade, the near water stays clear.' },
+  { name: 'feat-shoot', w: 280, h: 417, alt: 'Pasted edits in the inspector: Sky and Water in the list, with the Light sliders set', grey: 'Whole shoot.', black: 'Edit one, paste the rest.', text: 'Copy a look, local edits included, and paste it on the next photo. Subject and Sky are found again on each one. Step through a folder with ⌘[ and ⌘].' },
+  { name: 'feat-histogram', w: 290, h: 122, alt: 'The histogram at the top of the inspector, with its highlight clipping triangle lit', grey: 'Histogram.', black: "See what's clipped.", text: 'It follows your edits. Show Clipping paints pure black in blue and pure white in red, right on the photo.' },
+  { name: 'feat-compare', wide: true, w: 876, h: 560, alt: 'A houseboat photo split by a divider, the original on the left and the edited photo on the right', grey: 'Before & After.', black: 'Drag to compare.', text: 'Your original on one side, your edits on the other, with a divider you move.' },
+].map((f, i, all) => ({ ...f, flip: !!f.name && !f.wide && all.slice(0, i).filter((g) => g.name).length % 2 === 1 }))
 </script>
 
 <template>
@@ -136,6 +136,10 @@ const features = [
           <h3><span class="g">Describe an Edit.</span> Say it. Photopus does it.</h3>
           <p>Press &#8984;K and type &ldquo;make the sky bluer and the trees greener&rdquo; or &ldquo;darken the background a lot&rdquo;. You get ordinary sliders and Sky, Plants or Background edits, in one undo step. Apple Intelligence runs it on your Mac and reads only your words, never the photo.</p>
         </div>
+        <picture>
+          <source type="image/avif" srcset="/img/v4/feat-describe-608.avif">
+          <img src="/img/v4/feat-describe-608.webp" alt="The Describe an Edit field over a houseboat photo, with “make the sky bluer and the trees greener” typed in" width="608" height="400" loading="lazy" decoding="async">
+        </picture>
       </section>
       <section class="scenes">
         <h3><span class="g">Knows the scene.</span> Snow isn't a mistake. Neither is night.</h3>
@@ -155,7 +159,7 @@ const features = [
     </ul>
 
       <h2 id="features" class="section-head"><span class="g">And the rest.</span> Everything else a photo needs.</h2>
-      <section v-for="f in features" :key="f.grey" class="feat" :class="{ flip: f.flip, text: !f.name }">
+      <section v-for="f in features" :key="f.grey" class="feat" :class="{ flip: f.flip, text: !f.name || f.wide }">
         <picture v-if="f.name">
           <source type="image/avif" :srcset="`/img/v4/${f.name}-${f.w}.avif`">
           <img :src="`/img/v4/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
@@ -248,8 +252,9 @@ h2,h3,.tile p{text-wrap:balance}
 .feat{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #ddd}
 .feat.flip{grid-template-columns:1fr 200px}
 .feat.text{grid-template-columns:1fr}
-.feat.flip picture{order:2}
+.feat.flip picture,.feat.text picture{order:2}
 .feat img{width:200px;max-height:300px;object-fit:cover;object-position:top}
+.feat.text img{width:100%;max-height:none}
 .feat h3{font:400 26px/1.05 var(--serif);letter-spacing:-.03em;margin:0 0 6px}
 .feat p{max-width:34em}
 .lead{font-size:13px;margin:12px 0 16px;max-width:44em}
@@ -310,6 +315,7 @@ footer{margin-top:44px;border-top:1px solid var(--rule);padding-top:8px;color:va
   .feat,.feat.flip{grid-template-columns:1fr;gap:12px}
   .feat.flip picture{order:0}
   .feat img{width:100%;max-width:280px}
+  .feat.text img{max-width:100%}
   .pair{grid-template-columns:1fr}
   .scenes dl{grid-template-columns:1fr 1fr}
   .privacy{font-size:28px}

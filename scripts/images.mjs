@@ -17,6 +17,12 @@ const jobs = [
   ['feat-colour.jpg', 'feat-colour', [290]],
   ['feat-effects.png', 'feat-effects', [300]],
   ['feat-crop.png', 'feat-crop', [300]],
+  ['feat-dehaze.png', 'feat-dehaze', [290]],
+  ['feat-histogram.png', 'feat-histogram', [290]],
+  ['feat-describe.png', 'feat-describe', [608]],
+  ['feat-presets.png', 'feat-presets', [275]],
+  ['feat-shoot.png', 'feat-shoot', [280]],
+  ['feat-compare.png', 'feat-compare', [876]],
 ]
 
 mkdirSync('public/img/v4', { recursive: true })
