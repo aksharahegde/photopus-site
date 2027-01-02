@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import logo from '~/assets/logo.svg?raw'
 
+const version = '1.6'
 const gh = 'https://github.com/aksharahegde/photopus'
 const download = `${gh}/releases/latest`
 const title = 'Photopus: the Snapseed alternative for the Mac'
-const description = 'A free, open-source photo editor for the Mac. One-click Auto knows the scene and learns your taste. Local edits, RAW and HDR, and nothing leaves your Mac.'
+const description = 'A free, open-source photo editor for the Mac. One-click Auto knows the scene and learns your taste. Describe an edit in words. Presets, Dehaze, local edits, RAW and HDR, and nothing leaves your Mac.'
 
 useSeoMeta({
   title,
@@ -26,14 +27,14 @@ const heroSizes = '(max-width: 560px) calc(100vw - 32px), 475px'
 useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Photopus', description, url: 'https://photopus.akshara.dev/',
-    applicationCategory: 'MultimediaApplication', operatingSystem: 'macOS 27 or newer', softwareVersion: '1.1', downloadUrl: download,
+    applicationCategory: 'MultimediaApplication', operatingSystem: 'macOS 27 or newer', softwareVersion: version, downloadUrl: download,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
   }) }],
   link: [{ rel: 'preload', as: 'image', type: 'image/avif', imagesrcset: heroSet('avif'), imagesizes: heroSizes, fetchpriority: 'high' }],
 })
 
 const tiles = [
-  { name: 'tile-local', alt: "Only the sky selected, behind a houseboat", grey: 'Local edits.', black: 'Just the sky.' },
+  { name: 'tile-local', alt: "Only the sky selected, behind a houseboat", grey: 'Local edits.', black: 'Sky, trees or ground.' },
   { name: 'tile-blur', alt: 'The water and horizon blurred around a houseboat', grey: 'Lens Blur.', black: 'Background gone.' },
   { name: 'tile-mono', alt: 'The houseboat in black and white', grey: 'Black & White.', black: 'Colour, off.' },
 ]
@@ -51,6 +52,7 @@ const scenes = [
   ['Faces', 'Lifted out of shadow. Left alone in even light, whatever the skin tone.'],
   ['Colour casts', 'The blue of shade and the orange of bulbs go. When Auto is not sure, it leaves the colour alone.'],
   ['Tilted horizons', 'Straightened, but only when it is sure. Auto never crops.'],
+  ['Haze', 'Cleared when the far hills are hazier than the near ones. Fog that covers everything is left alone.'],
   ['Too much?', 'The Amount slider sets how strong its edit is, from none to all of it.'],
 ]
 
@@ -60,11 +62,13 @@ const nav = [
 ]
 
 const features = [
-  { name: 'feat-light', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the part you picked.' },
+  { name: 'feat-light', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the subject, sky, water, plants, buildings or ground, with edges that meet exactly.' },
   { name: 'feat-colour', w: 290, h: 190, alt: 'The Colour sliders in the inspector', grey: 'Colour.', black: 'Warm it, cool it, wheel it.', text: 'Temperature, tint, saturation and vibrance, plus colour wheels for shadows, midtones and highlights.' },
+  { grey: 'Presets.', black: '21 looks, shown on your photo.', text: 'Vivid, Dramatic, Teal & Orange, Warm Film, Moody, Noir and more. An Amount slider sets how strong. A preset only moves sliders, so you can change anything after.' },
   { name: 'feat-effects', w: 300, h: 620, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
   { name: 'feat-crop', w: 300, h: 480, alt: 'The Crop tab with Straighten and Aspect', grey: 'Crop.', black: 'Level the horizon for you.', text: 'Square to 16:9, or any shape. Auto Crop straightens a tilted horizon and suggests a crop by the rule of thirds.' },
-]
+  { grey: 'Dehaze.', black: 'Bring the far hills back.', text: 'Clears the haze from a distant ridge, a city in smog or a misty shore. Below zero it adds haze by distance: the far hills fade, the near water stays clear.' },
+].map((f, i, all) => ({ ...f, flip: !!f.name && all.slice(0, i).filter((g) => g.name).length % 2 === 1 }))
 </script>
 
 <template>
@@ -83,10 +87,10 @@ const features = [
         <a class="get" :href="download">Download for Mac</a>
         <a class="os9" :href="gh">View on GitHub</a>
       </div>
-      <p class="cta-note">Free &middot; Version 1.1 &middot; Apple Silicon &middot; macOS 27 or newer</p>
+      <p class="cta-note">Free &middot; Version {{ version }} &middot; Apple Silicon &middot; macOS 27 or newer</p>
     </header>
 
-    <p class="tri"><span aria-hidden="true">&#9654;</span> <a :href="`${gh}/blob/main/CHANGELOG.md`">What's new in Photopus 1.1.</a></p>
+    <p class="tri"><span aria-hidden="true">&#9654;</span> <a :href="`${gh}/blob/main/CHANGELOG.md`">What's new in Photopus {{ version }}.</a></p>
     <nav class="nav" aria-label="Site">
       <a class="store" :href="download">Download<br>Photopus</a>
       <div class="links">
@@ -124,6 +128,12 @@ const features = [
           <p>Keep making its edits brighter or warmer, and Auto starts doing that on similar photos. What it learns stays on your Mac. Turn it off or make it forget in the Image menu.</p>
         </div>
       </section>
+      <section class="feat text">
+        <div>
+          <h3><span class="g">Describe an Edit.</span> Say it. Photopus does it.</h3>
+          <p>Press &#8984;K and type &ldquo;make the sky bluer and the trees greener&rdquo; or &ldquo;darken the background a lot&rdquo;. You get ordinary sliders and Sky, Plants or Background edits, in one undo step. Apple Intelligence runs it on your Mac and reads only your words, never the photo.</p>
+        </div>
+      </section>
       <section class="scenes">
         <h3><span class="g">Knows the scene.</span> Snow isn't a mistake. Neither is night.</h3>
         <dl>
@@ -142,8 +152,8 @@ const features = [
     </ul>
 
       <h2 id="features" class="section-head"><span class="g">And the rest.</span> Everything else a photo needs.</h2>
-      <section v-for="(f, i) in features" :key="f.name" class="feat" :class="{ flip: i % 2 }">
-        <picture>
+      <section v-for="f in features" :key="f.grey" class="feat" :class="{ flip: f.flip, text: !f.name }">
+        <picture v-if="f.name">
           <source type="image/avif" :srcset="`/img/v2/${f.name}-${f.w}.avif`">
           <img :src="`/img/v2/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
         </picture>
@@ -159,10 +169,10 @@ const features = [
         <li>Open Photopus. macOS says it cannot verify the app. Click <b>Done</b>.</li>
         <li>Go to System Settings &gt; Privacy &amp; Security, click <b>Open Anyway</b> and enter your password.</li>
       </ol>
-      <p>Needs a Mac with Apple Silicon and macOS 27 or newer. macOS asks because the app is not notarised. You only do this once per version.</p>
+      <p>Needs a Mac with Apple Silicon and macOS 27 or newer. Describe an Edit also needs Apple Intelligence turned on. macOS asks because the app is not notarised. You only do this once per version.</p>
 
       <p id="privacy" class="privacy"><span class="g">No account.</span> Nothing leaves your Mac.</p>
-      <p class="privacy-sub">Your original photo is never touched. Edits are small files in your Library, and you can change them any time.</p>
+      <p class="privacy-sub">Your original photo is never touched. Edits are small files in your Library, and you can change them any time. Describe an Edit runs on your Mac and reads only your words.</p>
     </main>
 
     <footer>
@@ -234,6 +244,7 @@ h2,h3,.tile p{text-wrap:balance}
 .section-head{font:400 38px/1 var(--serif);letter-spacing:-.015em;margin:56px 0 0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .feat{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #ddd}
 .feat.flip{grid-template-columns:1fr 200px}
+.feat.text{grid-template-columns:1fr}
 .feat.flip picture{order:2}
 .feat img{width:200px;max-height:300px;object-fit:cover;object-position:top}
 .feat h3{font:400 26px/1.05 var(--serif);letter-spacing:-.03em;margin:0 0 6px}
