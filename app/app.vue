@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import logo from '~/assets/logo.svg?raw'
 
-const version = '1.6'
+const version = '1.7.2'
 const gh = 'https://github.com/aksharahegde/photopus'
 const download = `${gh}/releases/latest`
 const title = 'Photopus: the Snapseed alternative for the Mac'
@@ -64,10 +64,13 @@ const nav = [
 const features = [
   { name: 'feat-light', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the subject, sky, water, plants, buildings or ground, with edges that meet exactly.' },
   { name: 'feat-colour', w: 290, h: 190, alt: 'The Colour sliders in the inspector', grey: 'Colour.', black: 'Warm it, cool it, wheel it.', text: 'Temperature, tint, saturation and vibrance, plus colour wheels for shadows, midtones and highlights.' },
-  { grey: 'Presets.', black: '21 looks, shown on your photo.', text: 'Vivid, Dramatic, Teal & Orange, Warm Film, Moody, Noir and more. An Amount slider sets how strong. A preset only moves sliders, so you can change anything after.' },
+  { grey: 'Presets.', black: '21 looks, shown on your photo.', text: 'Vivid, Dramatic, Teal & Orange, Warm Film, Moody, Noir and more. Rest the pointer on one to see it on your photo first. An Amount slider sets how strong. A preset only moves sliders, so you can change anything after, and save your own.' },
   { name: 'feat-effects', w: 300, h: 620, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
   { name: 'feat-crop', w: 300, h: 480, alt: 'The Crop tab with Straighten and Aspect', grey: 'Crop.', black: 'Level the horizon for you.', text: 'Square to 16:9, or any shape. Auto Crop straightens a tilted horizon and suggests a crop by the rule of thirds.' },
   { grey: 'Dehaze.', black: 'Bring the far hills back.', text: 'Clears the haze from a distant ridge, a city in smog or a misty shore. Below zero it adds haze by distance: the far hills fade, the near water stays clear.' },
+  { grey: 'Whole shoot.', black: 'Edit one, paste the rest.', text: 'Copy a look, local edits included, and paste it on the next photo. Subject and Sky are found again on each one. Step through a folder with ⌘[ and ⌘].' },
+  { grey: 'Histogram.', black: "See what's clipped.", text: 'It follows your edits. Show Clipping paints pure black in blue and pure white in red, right on the photo.' },
+  { grey: 'Before & After.', black: 'Drag to compare.', text: 'Your original on one side, your edits on the other, with a divider you move.' },
 ].map((f, i, all) => ({ ...f, flip: !!f.name && all.slice(0, i).filter((g) => g.name).length % 2 === 1 }))
 </script>
 
