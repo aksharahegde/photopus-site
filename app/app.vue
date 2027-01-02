@@ -21,8 +21,8 @@ useSeoMeta({
   themeColor: '#ffffff',
 })
 
-// Images are built by scripts/images.mjs as /img/v2/<name>-<width>.(avif|webp).
-const heroSet = (ext: string) => [480, 720, 960, 1392].map((w) => `/img/v2/hero-${w}.${ext} ${w}w`).join(', ')
+// Images are built by scripts/images.mjs as /img/v3/<name>-<width>.(avif|webp).
+const heroSet = (ext: string) => [480, 720, 960, 1392].map((w) => `/img/v3/hero-${w}.${ext} ${w}w`).join(', ')
 const heroSizes = '(max-width: 560px) calc(100vw - 32px), 475px'
 useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
@@ -83,7 +83,7 @@ const features = [
       </div>
       <picture class="hero-img">
         <source type="image/avif" :srcset="heroSet('avif')" :sizes="heroSizes">
-        <img :srcset="heroSet('webp')" :sizes="heroSizes" src="/img/v2/hero-960.webp" alt="The Photopus window after Auto, with its Sky, Water and Land edits on a photo of a houseboat" width="1392" height="912" fetchpriority="high">
+        <img :srcset="heroSet('webp')" :sizes="heroSizes" src="/img/v3/hero-960.webp" alt="The Photopus window after Auto, with its Sky, Water and Land edits on a photo of a houseboat" width="1392" height="912" fetchpriority="high">
       </picture>
       <p class="hero-cap"><span class="g">Photopus.</span><br>The Snapseed alternative for the Mac.<br>Its Auto learns your taste.</p>
       <div class="cta">
@@ -115,16 +115,16 @@ const features = [
       <div class="pair">
         <figure v-for="p in pair" :key="p.name">
           <picture>
-            <source type="image/avif" :srcset="`/img/v2/${p.name}-300.avif 300w, /img/v2/${p.name}-600.avif 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px">
-            <img :srcset="`/img/v2/${p.name}-300.webp 300w, /img/v2/${p.name}-600.webp 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px" :src="`/img/v2/${p.name}-600.webp`" :alt="p.alt" width="600" height="426" loading="lazy" decoding="async">
+            <source type="image/avif" :srcset="`/img/v3/${p.name}-300.avif 300w, /img/v3/${p.name}-600.avif 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px">
+            <img :srcset="`/img/v3/${p.name}-300.webp 300w, /img/v3/${p.name}-600.webp 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px" :src="`/img/v3/${p.name}-600.webp`" :alt="p.alt" width="600" height="426" loading="lazy" decoding="async">
           </picture>
           <figcaption>{{ p.caption }}</figcaption>
         </figure>
       </div>
       <section class="feat">
         <picture>
-          <source type="image/avif" srcset="/img/v2/tile-auto-280.avif">
-          <img src="/img/v2/tile-auto-280.webp" alt="Auto's Amount slider and its Sky, Water and Land edits" width="280" height="210" loading="lazy" decoding="async">
+          <source type="image/avif" srcset="/img/v3/tile-auto-280.avif">
+          <img src="/img/v3/tile-auto-280.webp" alt="Auto's Amount slider and its Sky, Water and Land edits" width="280" height="210" loading="lazy" decoding="async">
         </picture>
         <div>
           <h3><span class="g">Learns your taste.</span> Edit your way. It follows.</h3>
@@ -147,8 +147,8 @@ const features = [
     <ul class="tiles">
       <li v-for="t in tiles" :key="t.name" class="tile">
         <picture>
-          <source type="image/avif" :srcset="`/img/v2/${t.name}-280.avif`">
-          <img :src="`/img/v2/${t.name}-280.webp`" :alt="t.alt" width="280" height="210">
+          <source type="image/avif" :srcset="`/img/v3/${t.name}-280.avif`">
+          <img :src="`/img/v3/${t.name}-280.webp`" :alt="t.alt" width="280" height="210">
         </picture>
         <p><span class="g">{{ t.grey }}</span> {{ t.black }}</p>
       </li>
@@ -157,8 +157,8 @@ const features = [
       <h2 id="features" class="section-head"><span class="g">And the rest.</span> Everything else a photo needs.</h2>
       <section v-for="f in features" :key="f.grey" class="feat" :class="{ flip: f.flip, text: !f.name }">
         <picture v-if="f.name">
-          <source type="image/avif" :srcset="`/img/v2/${f.name}-${f.w}.avif`">
-          <img :src="`/img/v2/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
+          <source type="image/avif" :srcset="`/img/v3/${f.name}-${f.w}.avif`">
+          <img :src="`/img/v3/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
         </picture>
         <div>
           <h3><span class="g">{{ f.grey }}</span> {{ f.black }}</h3>

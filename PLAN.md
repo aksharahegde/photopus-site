@@ -87,7 +87,7 @@ The signature move: a grey phrase, then a black phrase, in the serif.
 Mirrors the reference section for section.
 
 1. **Wordmark.** "Photopus" in the serif, ~110px, top-left. Real text, not an image.
-2. **Hero.** A large Photopus window (a houseboat photo after Auto, captured from 1.1), cut out on white and overlapping the wordmark's right side like the iMac does. Two-line caption lower-left:
+2. **Hero.** A large Photopus window (a houseboat photo after Auto, captured from 1.7.2), cut out on white and overlapping the wordmark's right side like the iMac does. Two-line caption lower-left:
    - grey: *Photopus.*
    - black: *The Snapseed alternative for the Mac. Its Auto learns your taste.*
 3. **Small link**: "► What's new in 1.1" (points to the changelog). No video.
@@ -109,7 +109,7 @@ Mirrors the reference section for section.
 
 | Asset | Source | Work |
 |---|---|---|
-| Hero | Screenshot of 1.1 with the houseboat photo (1392×912) | Cut out the window on white. Export at 2× as WebP + PNG fallback. |
+| Hero | Screenshot of 1.7.2 with the houseboat photo (1392×912) | Cut out the window on white. Export at 2× as WebP + PNG fallback. |
 | Tile: Auto | screenshot of the app | Auto applied, its edits listed in the inspector. Cropped to 360×280 @2x |
 | Tile: Local edits | screenshot | The Sky edit, with its mask showing |
 | Tile: Lens Blur | screenshot | A blurred background, focus on the subject |
