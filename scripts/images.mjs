@@ -1,5 +1,5 @@
 // Turns the screenshots in images/ into AVIF + WebP in public/img/, named <name>-<width>.<ext>.
-// Images are cached for a week, so bump v3 here and in app/app.vue when a picture changes.
+// Images are cached for a week, so bump v4 here and in app/app.vue when a picture changes.
 // The widths here must match the srcsets in app/app.vue.
 import { mkdirSync } from 'node:fs'
 import sharp from 'sharp'
@@ -19,13 +19,13 @@ const jobs = [
   ['feat-crop.png', 'feat-crop', [300]],
 ]
 
-mkdirSync('public/img/v3', { recursive: true })
+mkdirSync('public/img/v4', { recursive: true })
 await Promise.all(jobs.flatMap(([src, name, widths, aspect]) => widths.flatMap((w) => {
   const resize = aspect ? { width: w, height: Math.round(w / aspect), fit: 'cover' } : { width: w }
   const base = sharp(`images/${src}`).resize(resize)
   return [
-    base.clone().avif({ quality: 60, effort: 6 }).toFile(`public/img/v3/${name}-${w}.avif`),
-    base.clone().webp({ quality: 78 }).toFile(`public/img/v3/${name}-${w}.webp`),
+    base.clone().avif({ quality: 60, effort: 6 }).toFile(`public/img/v4/${name}-${w}.avif`),
+    base.clone().webp({ quality: 78 }).toFile(`public/img/v4/${name}-${w}.webp`),
   ]
 })))
 console.log('images: done')

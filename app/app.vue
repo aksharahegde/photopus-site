@@ -21,8 +21,8 @@ useSeoMeta({
   themeColor: '#ffffff',
 })
 
-// Images are built by scripts/images.mjs as /img/v3/<name>-<width>.(avif|webp).
-const heroSet = (ext: string) => [480, 720, 960, 1392].map((w) => `/img/v3/hero-${w}.${ext} ${w}w`).join(', ')
+// Images are built by scripts/images.mjs as /img/v4/<name>-<width>.(avif|webp).
+const heroSet = (ext: string) => [480, 720, 960, 1392].map((w) => `/img/v4/hero-${w}.${ext} ${w}w`).join(', ')
 const heroSizes = '(max-width: 560px) calc(100vw - 32px), 475px'
 useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({
@@ -65,7 +65,7 @@ const features = [
   { name: 'feat-light', w: 290, h: 265, alt: 'The Light sliders in the inspector', grey: 'Light.', black: 'Fix it in six sliders.', text: 'Exposure, contrast, highlights, shadows, whites and blacks. On the whole photo, or only the subject, sky, water, plants, buildings or ground, with edges that meet exactly.' },
   { name: 'feat-colour', w: 290, h: 190, alt: 'The Colour sliders in the inspector', grey: 'Colour.', black: 'Warm it, cool it, wheel it.', text: 'Temperature, tint, saturation and vibrance, plus colour wheels for shadows, midtones and highlights.' },
   { grey: 'Presets.', black: '21 looks, shown on your photo.', text: 'Vivid, Dramatic, Teal & Orange, Warm Film, Moody, Noir and more. Rest the pointer on one to see it on your photo first. An Amount slider sets how strong. A preset only moves sliders, so you can change anything after, and save your own.' },
-  { name: 'feat-effects', w: 300, h: 620, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
+  { name: 'feat-effects', w: 300, h: 453, alt: 'The Effects tab with Lens Blur and Black & White', grey: 'Black & White.', black: 'Five ways to go grey.', text: 'From clean to noir to sepia, with a red, green and blue mix to adjust. Add a vignette that stays centred after you crop.' },
   { name: 'feat-crop', w: 300, h: 480, alt: 'The Crop tab with Straighten and Aspect', grey: 'Crop.', black: 'Level the horizon for you.', text: 'Square to 16:9, or any shape. Auto Crop straightens a tilted horizon and suggests a crop by the rule of thirds.' },
   { grey: 'Dehaze.', black: 'Bring the far hills back.', text: 'Clears the haze from a distant ridge, a city in smog or a misty shore. Below zero it adds haze by distance: the far hills fade, the near water stays clear.' },
   { grey: 'Whole shoot.', black: 'Edit one, paste the rest.', text: 'Copy a look, local edits included, and paste it on the next photo. Subject and Sky are found again on each one. Step through a folder with ⌘[ and ⌘].' },
@@ -83,7 +83,7 @@ const features = [
       </div>
       <picture class="hero-img">
         <source type="image/avif" :srcset="heroSet('avif')" :sizes="heroSizes">
-        <img :srcset="heroSet('webp')" :sizes="heroSizes" src="/img/v3/hero-960.webp" alt="The Photopus window after Auto, with its Sky, Water and Land edits on a photo of a houseboat" width="1392" height="912" fetchpriority="high">
+        <img :srcset="heroSet('webp')" :sizes="heroSizes" src="/img/v4/hero-960.webp" alt="The Photopus window after Auto, with its Sky, Water and Land edits on a photo of a houseboat" width="1392" height="912" fetchpriority="high">
       </picture>
       <p class="hero-cap"><span class="g">Photopus.</span><br>The Snapseed alternative for the Mac.<br>Its Auto learns your taste.</p>
       <div class="cta">
@@ -115,16 +115,16 @@ const features = [
       <div class="pair">
         <figure v-for="p in pair" :key="p.name">
           <picture>
-            <source type="image/avif" :srcset="`/img/v3/${p.name}-300.avif 300w, /img/v3/${p.name}-600.avif 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px">
-            <img :srcset="`/img/v3/${p.name}-300.webp 300w, /img/v3/${p.name}-600.webp 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px" :src="`/img/v3/${p.name}-600.webp`" :alt="p.alt" width="600" height="426" loading="lazy" decoding="async">
+            <source type="image/avif" :srcset="`/img/v4/${p.name}-300.avif 300w, /img/v4/${p.name}-600.avif 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px">
+            <img :srcset="`/img/v4/${p.name}-300.webp 300w, /img/v4/${p.name}-600.webp 600w`" sizes="(max-width: 560px) calc(100vw - 32px), 300px" :src="`/img/v4/${p.name}-600.webp`" :alt="p.alt" width="600" height="426" loading="lazy" decoding="async">
           </picture>
           <figcaption>{{ p.caption }}</figcaption>
         </figure>
       </div>
       <section class="feat">
         <picture>
-          <source type="image/avif" srcset="/img/v3/tile-auto-280.avif">
-          <img src="/img/v3/tile-auto-280.webp" alt="Auto's Amount slider and its Sky, Water and Land edits" width="280" height="210" loading="lazy" decoding="async">
+          <source type="image/avif" srcset="/img/v4/tile-auto-280.avif">
+          <img src="/img/v4/tile-auto-280.webp" alt="Auto's Amount slider and its Sky, Water and Land edits" width="280" height="210" loading="lazy" decoding="async">
         </picture>
         <div>
           <h3><span class="g">Learns your taste.</span> Edit your way. It follows.</h3>
@@ -147,8 +147,8 @@ const features = [
     <ul class="tiles">
       <li v-for="t in tiles" :key="t.name" class="tile">
         <picture>
-          <source type="image/avif" :srcset="`/img/v3/${t.name}-280.avif`">
-          <img :src="`/img/v3/${t.name}-280.webp`" :alt="t.alt" width="280" height="210">
+          <source type="image/avif" :srcset="`/img/v4/${t.name}-280.avif`">
+          <img :src="`/img/v4/${t.name}-280.webp`" :alt="t.alt" width="280" height="210">
         </picture>
         <p><span class="g">{{ t.grey }}</span> {{ t.black }}</p>
       </li>
@@ -157,8 +157,8 @@ const features = [
       <h2 id="features" class="section-head"><span class="g">And the rest.</span> Everything else a photo needs.</h2>
       <section v-for="f in features" :key="f.grey" class="feat" :class="{ flip: f.flip, text: !f.name }">
         <picture v-if="f.name">
-          <source type="image/avif" :srcset="`/img/v3/${f.name}-${f.w}.avif`">
-          <img :src="`/img/v3/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
+          <source type="image/avif" :srcset="`/img/v4/${f.name}-${f.w}.avif`">
+          <img :src="`/img/v4/${f.name}-${f.w}.webp`" :alt="f.alt" :width="f.w" :height="f.h" loading="lazy" decoding="async">
         </picture>
         <div>
           <h3><span class="g">{{ f.grey }}</span> {{ f.black }}</h3>
